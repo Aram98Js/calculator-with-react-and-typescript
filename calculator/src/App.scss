@@ -1,0 +1,80 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+@mixin flexposition(){
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.calculator{
+  width: 300px;
+  height: 450px;
+
+  @include flexposition();
+    margin: auto;
+  flex-direction: column;
+justify-content: flex-start;
+  .buttongroup{
+    background-color: rgb(65, 63, 63);
+
+    width: 80%;
+    height: auto;
+
+display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  
+    button {
+      width: 100%;
+      height: 50px;
+      border-radius: 15px;
+      border: none;
+      cursor:pointer;
+      
+    }
+   
+  }
+
+  .buttongroupTwo{
+    @include flexposition();
+    width: 80%;
+    padding: 5px;
+      background-color: rgb(65, 63, 63);
+      gap: 15px;
+ 
+     .clear{
+         width: 50%;
+      height: 50px;
+      border-radius: 15px;
+      border: none;
+      cursor:pointer;
+      }
+       .delete{
+        width: 50%;
+      height: 50px;
+      border-radius: 15px;
+      border: none;
+      cursor:pointer;
+       }
+  }
+  .inputBlock{
+    @include flexposition();
+    flex-direction: column;
+
+    width: 100%;
+
+    input{
+      width: 80%;
+      height: 100%;
+      padding: 15px;
+      border: none;
+      font-size: 40px;
+      outline: none;
+    }
+  }
+}
