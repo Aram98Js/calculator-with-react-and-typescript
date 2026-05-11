@@ -1,24 +1,23 @@
 import { Fragment, useState } from 'react'
 
 import './App.scss'
+
 import Button from './components/Button'
 
 function App() {
 const [inputVal,setInputVal] = useState<string>("")
-const [result,setResult] = useState<string>("")
+
 
 const handleClick  =(value:string)=>{
   setInputVal((prev)=>prev + value)
 }
 const handleHavasar = ()=>{
   const res = Function(`return ${inputVal}`)()
-  setResult(res.toString())
-  setInputVal("")
+  setInputVal(res.toString())
 }
 
 const clear = ()=>{
   setInputVal("")
-  setResult("")
 }
 const deleted = ()=>{
   setInputVal((prev)=>prev.slice(0,-1))
@@ -35,7 +34,7 @@ const buttons: string[] = [
       <div className="calculator">
         <div className="inputBlock">
           <input type="text" value={inputVal} readOnly/>
-          <input type="text" value={result} readOnly/>
+    
           
         </div>
 
@@ -48,7 +47,7 @@ const buttons: string[] = [
           </div>
        <div className="buttongroupTwo">
  <Button className='clear' onClick={clear}>C</Button>
-        <Button className='delete' onClick={deleted}>delete</Button>
+        <Button className='delete' onClick={deleted}>Delete</Button>
         </div>
         
       </div>
